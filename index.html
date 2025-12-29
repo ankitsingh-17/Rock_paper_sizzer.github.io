@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors Game</title>
+     <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="container">
+        <h1>Rock Paper Scissors</h1>
+        <div class="choices">
+            <button onclick="play('rock')">✊ Rock</button>
+            <button onclick="play('paper')">✋ Paper</button>
+            <button onclick="play('scissors')">✌️ Scissors</button>
+        </div>
+        <div class="result">
+            <p id="user-choice">Your Choice: </p>
+            <p id="computer-choice">Computer Choice: </p>
+            <h2 id="winner">Winner: </h2>
+        </div>
+        <button onclick="resetGame()" class="reset-btn">Reset Game</button>
+    </div>
+           <script>
+        function play(userChoice) {
+            const choices = ['rock','paper','scissors'];
+            const computerChoice = choices[Math.floor(Math.random()*3)];
+
+            document.getElementById('user-choice').innerText = "Your Choice: " + userChoice;
+            document.getElementById('computer-choice').innerText = "Computer Choice: " + computerChoice;
+
+            if(userChoice === computerChoice){
+                document.getElementById('winner').innerText = "Winner: It's a Tie!";
+            } else if(
+                (userChoice==='rock' && computerChoice==='scissors') ||
+                (userChoice==='paper' && computerChoice==='rock') ||
+                (userChoice==='scissors' && computerChoice==='paper')
+            ){
+                document.getElementById('winner').innerText = "Winner: You Win!";
+            } else {
+                document.getElementById('winner').innerText = "Winner: Computer Wins!";
+            }
+        }
+
+        function resetGame() {
+            document.getElementById('user-choice').innerText = "Your Choice: ";
+            document.getElementById('computer-choice').innerText = "Computer Choice: ";
+            document.getElementById('winner').innerText = "Winner: ";
+        }
+    </script>
+</body>
+</html>
